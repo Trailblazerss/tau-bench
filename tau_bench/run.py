@@ -30,6 +30,9 @@ def run(config: RunConfig) -> List[EnvRunResult]:
     ckpt_path = f"{config.log_dir}/{config.agent_strategy}-{config.model.split('/')[-1]}-{config.temperature}_range_{config.start_index}-{config.end_index}_user-{config.user_model}-{config.user_strategy}_{time_str}.json"
     if not os.path.exists(config.log_dir):
         os.makedirs(config.log_dir)
+    ckpt_dir = os.path.dirname(ckpt_path)
+    if ckpt_dir and not os.path.exists(ckpt_dir):
+        os.makedirs(ckpt_dir, exist_ok=True)
 
     print(f"Loading user with strategy: {config.user_strategy}")
     env = get_env(
